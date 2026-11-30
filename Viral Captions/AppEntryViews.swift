@@ -57,6 +57,9 @@ struct LoginGateView: View {
                         }
 
                         VStack(spacing: 14) {
+                            if !auth.needsVerification {
+                                socialButtons
+                            }
                             Picker("Account action", selection: $auth.mode) {
                                 ForEach(BetterAuthStore.Mode.allCases) { mode in
                                     Text(mode.rawValue).tag(mode)
@@ -118,6 +121,47 @@ struct LoginGateView: View {
         .sheet(isPresented: $isShowingPasswordReset) {
             PasswordResetSheet(auth: auth)
         }
+    }
+
+    /// Sign in with Google and Apple (same Subclip account as the web, the AI Video Editor and email).
+    private var socialButtons: some View {
+        VStack(spacing: 10) {
+            Button { social("google") } label: {
+                // Google's sign-in branding: multicolor G, white button, dark text.
+                HStack(spacing: 10) {
+                    Image("LogoGoogle").resizable().scaledToFit().frame(width: 19, height: 19)
+                    Text("Continue with Google")
+                }
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Color(red: 0.12, green: 0.12, blue: 0.12))
+                .frame(maxWidth: .infinity).frame(height: 52)
+                .background(.white, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Brand.line, lineWidth: 1) }
+            }
+            Button { social("apple") } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "apple.logo").font(.system(size: 18, weight: .medium))
+                    Text("Continue with Apple")
+                }
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity).frame(height: 52)
+                .background(.black, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            HStack(spacing: 10) {
+                Rectangle().fill(Brand.line).frame(height: 1)
+                Text("or use email").font(.system(size: 12, weight: .medium)).foregroundStyle(Brand.muted)
+                Rectangle().fill(Brand.line).frame(height: 1)
+            }
+            .padding(.top, 4)
+        }
+        .buttonStyle(.plain)
+        .disabled(auth.isLoading)
+    }
+
+    private func social(_ provider: String) {
+        focusedField = nil
+        Task { _ = await auth.signInSocial(provider) }
     }
 
     private var entryBackground: some View {
