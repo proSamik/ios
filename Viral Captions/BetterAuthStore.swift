@@ -129,6 +129,42 @@ final class BetterAuthStore: ObservableObject {
         }
     }
 
+    /// Sign in with Apple or Google: the provider's ID token goes to subclip.app (same Subclip account as the web,
+    /// the AI Video Editor and email). Returns true when signed in; false when cancelled or failed (`message` says why).
+    func signInSocial(_ provider: String) async -> Bool {
+        message = nil
+        let token: SocialSignIn.Token
+        do { token = provider == "apple" ? try await SocialSignIn.apple() : try await SocialSignIn.google() }
+        catch is SocialSignIn.Cancelled { return false }
+        catch { message = error.localizedDescription; return false }
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            _ = try await client.signIn.social(with: .init(provider: token.provider, idToken: .init(token: token.idToken, nonce: token.nonce)))
+            await client.session.refreshSession()
+            await waitForSessionRefresh(expectAuthenticatedSession: true)
+            guard isAuthenticated, let email = session?.user.email else { message = "Sign-in didn't finish. Try again."; return false }
+            needsVerification = false
+            // New accounts get the one-time iOS welcome credits like an email sign-up (the server grants them once per account).
+            UserDefaults.standard.set(email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), forKey: Self.pendingIOSWelcomeEmailKey)
+            if let code = token.appleCode { await storeAppleCode(code) }
+            return true
+        } catch {
+            message = error.localizedDescription
+            return false
+        }
+    }
+
+    /// Lets the server revoke Sign in with Apple when the account is deleted (App Review 5.1.1(v)). Best-effort.
+    private func storeAppleCode(_ code: String) async {
+        var req = URLRequest(url: URL(string: "https://www.subclip.app/api/v1/mobile/apple-token")!)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "content-type")
+        if let c = client.getCookie() { req.setValue("\(c.name)=\(c.value)", forHTTPHeaderField: "cookie") }
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["code": code, "bundleId": Bundle.main.bundleIdentifier ?? ""])
+        _ = try? await URLSession.shared.data(for: req)
+    }
+
     var shouldClaimIOSWelcomeCredits: Bool {
         guard let sessionEmail = session?.user.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
               let pendingEmail = UserDefaults.standard.string(forKey: Self.pendingIOSWelcomeEmailKey)
