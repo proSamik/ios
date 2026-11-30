@@ -160,7 +160,8 @@ struct ContentView: View {
             // can outlive a one-day or one-week pass and must never bypass this
             // check before a protected download or share.
             let access = try await viewModel.billingAccess()
-            if access.hasPolarAccess || access.hasRevenueCatAccess { return true }
+            // Any paid access the server knows about: Polar, Dodo, AppSumo, RevenueCat, or a beta tester.
+            if access.hasAccess || access.hasPolarAccess || access.hasRevenueCatAccess { return true }
 
             guard access.shouldShowRevenueCat else {
                 viewModel.alert = AppMessage(
