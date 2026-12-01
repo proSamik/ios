@@ -26,6 +26,7 @@
 		43FF2CD108677FA61E03CCD8 /* Languages.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D60F1750E0C94BB83E3AEA /* Languages.swift */; };
 		46F362B4A63D4B43FDE6D0E1 /* CaptionTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECB1CA7C1DE83A2B55AF566 /* CaptionTimeline.swift */; };
 		4E630800C078FB4C248F88F7 /* MediaInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F4744597DE0A21956F18DB /* MediaInsight.swift */; };
+		5186132F21A06755009516BC /* FontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE69231CC1DD733CB8E78D22 /* FontCatalog.swift */; };
 		52D400733C6CF83E34B7FE59 /* BetterAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DA22EE997A84D85C07001B36 /* BetterAuth */; };
 		5BB01E82E3FC5AAE8A659369 /* BetterAuthEmailOTP in Frameworks */ = {isa = PBXBuildFile; productRef = 56458C5F25DFB6900C663DF2 /* BetterAuthEmailOTP */; };
 		708A6FDA15016B6F48FE2E94 /* CloudQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE8782120A9CB191BD359F3 /* CloudQuote.swift */; };
@@ -99,6 +100,7 @@
 		DEDF364B8DC22617906285C9 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		EA4BFDA9B3C9B9F8BE95635B /* ExportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportViews.swift; sourceTree = "<group>"; };
 		ECC7951E9FC72C3C35536AF0 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = SubclipComposition/wk/build/web; sourceTree = SOURCE_ROOT; };
+		FE69231CC1DD733CB8E78D22 /* FontCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontCatalog.swift; sourceTree = "<group>"; };
 		FF1A0D2B6613F41E244C0F0B /* MainTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabs.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -192,6 +194,7 @@
 				0DE8782120A9CB191BD359F3 /* CloudQuote.swift */,
 				0D9C760E76DD2610AEED2604 /* CloudRender.swift */,
 				B3B50192F4B43C57116FC3EC /* EditorModel.swift */,
+				FE69231CC1DD733CB8E78D22 /* FontCatalog.swift */,
 				1E23FA80752C02609E790495 /* JSONHelpers.swift */,
 				C4D60F1750E0C94BB83E3AEA /* Languages.swift */,
 				7053FDE64F6A78D0B1BCB000 /* PassStore.swift */,
@@ -375,6 +378,7 @@
 				F3754889149EE6196932F497 /* CloudTranscriber.swift in Sources */,
 				04E11BB9FBD8AC9BBA324400 /* EditorModel.swift in Sources */,
 				37CD691594D7674FD0D80E9F /* ExportViews.swift in Sources */,
+				5186132F21A06755009516BC /* FontCatalog.swift in Sources */,
 				CFA062A670761455B3B81B6D /* HTTPServer.swift in Sources */,
 				E69FB63269C9DC080D3C531B /* HomeView.swift in Sources */,
 				42A27DE15E8A32AEB5354D73 /* JSONHelpers.swift in Sources */,
