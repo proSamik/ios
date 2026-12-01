@@ -138,6 +138,7 @@ final class WebEngine: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
             _ = try? await js(Self.pauseGuardJS)
             _ = try? await js("return window.__wk.setMuted(\(wantsMuted))")
             guard gen == openGeneration else { return }
+            preloadedFonts = Self.documentFonts(model)
             ready = true
         } catch {
             loadError = "\(error)"
@@ -196,9 +197,32 @@ final class WebEngine: NSObject, ObservableObject, WKScriptMessageHandler, WKNav
         }
     }
 
+    /// Fonts the page loaded when it opened. The renderer preloads a project's fonts only in `init()` (from the
+    /// caption styles, word overrides and text layers), not on `setDocument`, so a family it hasn't seen would draw
+    /// in a fallback face: the page is reopened instead (same playhead).
+    private var preloadedFonts: Set<String> = []
+
+    static func documentFonts(_ model: EditorModel) -> Set<String> {
+        var out = Set<String>()
+        let sd = model.state["subtitleData"]
+        if let f = (sd?["advancedStyle"] ?? sd?["style"])?["font"]?.string { out.insert(f) }
+        for c in sd?["captions"]?.arrayValue ?? [] {
+            if let f = c["wordStyleOverride"]?["font"]?.string { out.insert(f) }
+            if let f = c["cinematicStyle"]?["font"]?.string { out.insert(f) }
+        }
+        for t in model.state["customTextData"]?["items"]?.arrayValue ?? [] { if let f = t["style"]?["font"]?.string { out.insert(f) } }
+        return out
+    }
+
     /// Make sure the Player shows the latest document (before a frame capture or an export).
     func flushDocument() async {
         guard dirty, ready else { return }
+        if let model, !Self.documentFonts(model).isSubset(of: preloadedFonts) {
+            let frame = model.playheadFrame
+            await open(model)
+            if ready, frame > 0 { _ = try? await js("return await window.__wk.seek(\(frame))") }
+            return
+        }
         dirty = false
         pushTask?.cancel(); pushTask = nil
         _ = try? await js("return await window.__wk.setDocument(\(String(decoding: hydrated, as: UTF8.self)))")
