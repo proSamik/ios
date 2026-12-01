@@ -218,9 +218,10 @@ final class AppState: ObservableObject {
         let creditsBefore = purchases.access?.credits ?? 0, hadPass = hasPass
         let style = keepStyle ? (m.captionPresetID ?? settings.captionStyle) : settings.captionStyle
         let y = keepStyle && m.hasCaptions ? m.captionY : settings.captionY(for: m.canvas)
+        let x: Double? = keepStyle && m.hasCaptions ? m.captionX : nil
         let words = keepStyle && m.hasCaptions ? m.wordsPerLine : nil
         let work = Task { @MainActor () throws -> CaptionsResult in
-            let r = try await Captions.add(m, clip: nil, script: nil, maxWords: words, style: style, positionY: y, fontSize: nil,
+            let r = try await Captions.add(m, clip: nil, script: nil, maxWords: words, style: style, positionY: y, positionX: x, fontSize: nil,
                                            textColor: nil, highlightColor: nil, language: language, cloud: cloud, source: "you")
             return CaptionsResult(ok: r["ok"] as? Bool != false, message: r["message"] as? String, words: r["words"] as? Int ?? 0)
         }
