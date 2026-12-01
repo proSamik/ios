@@ -1,5 +1,5 @@
 {
-  "originHash" : "fbacaf3ae21bf2c568f1255fd75191351c37f9d904d50eeba8ea8f06e3129aa6",
+  "originHash" : "61c35dba802fc38f54b5ef819df704197bf7cf0d00b7739bb02827ff28365ed7",
   "pins" : [
     {
       "identity" : "better-auth-swift",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "5d7886430be7ec03834e3ac2dfb1c03fbf85ade0",
         "version" : "2.2.1"
+      }
+    },
+    {
+      "identity" : "posthog-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/PostHog/posthog-ios.git",
+      "state" : {
+        "revision" : "a4deb7222130189d7cab89682fd3475ee0ed6e2d",
+        "version" : "3.98.2"
       }
     },
     {

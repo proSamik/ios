@@ -7,517 +7,496 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BA1000000000000000000001 /* BetterAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BA1000000000000000000004 /* BetterAuth */; };
-		BA1000000000000000000002 /* BetterAuthEmailOTP in Frameworks */ = {isa = PBXBuildFile; productRef = BA1000000000000000000005 /* BetterAuthEmailOTP */; };
-		RC1000000000000000000001 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = RC1000000000000000000003 /* RevenueCat */; };
-		RC1000000000000000000005 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = RC1000000000000000000004 /* RevenueCatUI */; };
+		01FC6D75B621C7E7E31DB433 /* BurnedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78190D86832798ABFC8EE321 /* BurnedText.swift */; };
+		04E11BB9FBD8AC9BBA324400 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B50192F4B43C57116FC3EC /* EditorModel.swift */; };
+		05B7709B1F528CA2367CAB25 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6ECFBC9DDF5A70646B92F4 /* Theme.swift */; };
+		088EE3362A8E7B13F7A70340 /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865A2C7DEE840C3A1136838D /* Telemetry.swift */; };
+		0AE8DFECEEEE1CD9FCE7646D /* StylesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BD58E94F98C19FCAEA6BC3 /* StylesView.swift */; };
+		0E8BCD655A8CADE8D0020172 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACB4E717449F0664A8677C5A /* Onboarding.swift */; };
+		12008AD4A714B266DB66590D /* MainTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1A0D2B6613F41E244C0F0B /* MainTabs.swift */; };
+		14F16FF0CA5185D532F69C6F /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = 6B80CBA5002AD135B79D23BA /* PostHog */; };
+		248E21812CCD1474F71EF0C3 /* SubclipComposition in Frameworks */ = {isa = PBXBuildFile; productRef = 38DDCD337B2638BF67AA150B /* SubclipComposition */; };
+		263D09069DF2253BEFEA3D53 /* CaptionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68BD7EB6B6B35CD6034759CD /* CaptionEditorView.swift */; };
+		273CBC99356A648B6DA111B9 /* TextEditorModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 372461917D078222FCFBE81E /* TextEditorModal.swift */; };
+		3407820C3D047988E8162BF0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DD27014196A9DFDF1E651A7C /* PrivacyInfo.xcprivacy */; };
+		3733D3E85682A7784058F75C /* PhotosMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A52336957C1A0CF4C88BEE /* PhotosMark.swift */; };
+		37CD691594D7674FD0D80E9F /* ExportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA4BFDA9B3C9B9F8BE95635B /* ExportViews.swift */; };
+		3D9E7E54D4D0FABB7E6CFE23 /* payload in Resources */ = {isa = PBXBuildFile; fileRef = D64604F07D07E72DE8D49E04 /* payload */; };
+		42A27DE15E8A32AEB5354D73 /* JSONHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E23FA80752C02609E790495 /* JSONHelpers.swift */; };
+		43FF2CD108677FA61E03CCD8 /* Languages.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D60F1750E0C94BB83E3AEA /* Languages.swift */; };
+		46F362B4A63D4B43FDE6D0E1 /* CaptionTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECB1CA7C1DE83A2B55AF566 /* CaptionTimeline.swift */; };
+		4E630800C078FB4C248F88F7 /* MediaInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F4744597DE0A21956F18DB /* MediaInsight.swift */; };
+		52D400733C6CF83E34B7FE59 /* BetterAuth in Frameworks */ = {isa = PBXBuildFile; productRef = DA22EE997A84D85C07001B36 /* BetterAuth */; };
+		5BB01E82E3FC5AAE8A659369 /* BetterAuthEmailOTP in Frameworks */ = {isa = PBXBuildFile; productRef = 56458C5F25DFB6900C663DF2 /* BetterAuthEmailOTP */; };
+		708A6FDA15016B6F48FE2E94 /* CloudQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE8782120A9CB191BD359F3 /* CloudQuote.swift */; };
+		7E31F6184D14E89EE79EC55B /* WebEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFDA7E7225F234389D5C862 /* WebEngine.swift */; };
+		80A103A4A004B71B5DC44B25 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDF364B8DC22617906285C9 /* App.swift */; };
+		8CC57687127FE4FD5BCFBD0C /* BetterAuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5B7128B1D913E20EE1A2A /* BetterAuthStore.swift */; };
+		9322A7C71A3FED81C7BC6D98 /* PassStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7053FDE64F6A78D0B1BCB000 /* PassStore.swift */; };
+		940E29E5246389F9451D4852 /* CaptionTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F0031562C11ED7D61F03FC /* CaptionTools.swift */; };
+		A7D1C575C936B2F80DDE9183 /* Captions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 332892243A2F8DBE4C1159AA /* Captions.swift */; };
+		A8814D4AF55BE472C90CDD69 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3453611E41353F698883FE20 /* AppSettings.swift */; };
+		B1364E8B9E41AC5A018BEED3 /* CaptionToolSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6124096964450AE36BC74B72 /* CaptionToolSheets.swift */; };
+		C0271C9D018A8F990F07AE07 /* TranscribeStatusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D792F63A077C5A6ACAEC2BF /* TranscribeStatusCard.swift */; };
+		C2B60DFD8CEBFBA18FA9744C /* SocialSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = D36DBB38496D1DA7C9308C15 /* SocialSignIn.swift */; };
+		C2D4BF9E46027C6B57B67C86 /* CloudRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9C760E76DD2610AEED2604 /* CloudRender.swift */; };
+		CB885F32F5EC4CCEE8700095 /* TranscribeChoiceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0F439045B7FC3E9EC19E58 /* TranscribeChoiceSheet.swift */; };
+		CF5251521E4D88D174F4A0C1 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = A608E312A429926564CCE002 /* RevenueCat */; };
+		CFA062A670761455B3B81B6D /* HTTPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2621BFCF2E1F5744C1E04834 /* HTTPServer.swift */; };
+		D82C6A970C52295B094868B9 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85CA71724CFA8C5E148AFA3A /* ProjectStore.swift */; };
+		DB57DAB123D289A8E3970780 /* CaptionEdits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B64CBEDE5261EBC7E3FBAEF /* CaptionEdits.swift */; };
+		E1ACD090F8BF533470AC9F67 /* AccessViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7979B3E2BE846E716EF7360E /* AccessViews.swift */; };
+		E3C67DECC01E96E4B33B7E52 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26747E282616F8BA2CAEB706 /* SettingsView.swift */; };
+		E69FB63269C9DC080D3C531B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4866DC89D6DAECE05E5416 /* HomeView.swift */; };
+		EBDA75DCA7E8B6FF73A2C927 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 762582A644311D8004A9B2EB /* Assets.xcassets */; };
+		F2D81EA414E2578EC1100CA8 /* CaptionCanvasOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B278EA17B05B9EB47DE2F1 /* CaptionCanvasOverlay.swift */; };
+		F3754889149EE6196932F497 /* CloudTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292C19B6A3A31F31C2D1B27C /* CloudTranscriber.swift */; };
+		F7D36F7A88F85E771C4AC802 /* CaptionPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2589438892F7E10B634CAB49 /* CaptionPresets.swift */; };
+		FD850A5030651A66C833E7A8 /* web in Resources */ = {isa = PBXBuildFile; fileRef = ECC7951E9FC72C3C35536AF0 /* web */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		C1E41E6C2FEC73B500871397 /* Viral Captions.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Viral Captions.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D9C760E76DD2610AEED2604 /* CloudRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudRender.swift; sourceTree = "<group>"; };
+		0DE8782120A9CB191BD359F3 /* CloudQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudQuote.swift; sourceTree = "<group>"; };
+		11F4744597DE0A21956F18DB /* MediaInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaInsight.swift; sourceTree = "<group>"; };
+		1903745CB3CE490A870B1F1E /* Viral Captions.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Viral Captions.entitlements"; sourceTree = "<group>"; };
+		1CF579F6BE9CC5357A16EB8F /* SubclipComposition */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SubclipComposition; path = SubclipComposition; sourceTree = SOURCE_ROOT; };
+		1E23FA80752C02609E790495 /* JSONHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONHelpers.swift; sourceTree = "<group>"; };
+		2589438892F7E10B634CAB49 /* CaptionPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionPresets.swift; sourceTree = "<group>"; };
+		2621BFCF2E1F5744C1E04834 /* HTTPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPServer.swift; sourceTree = "<group>"; };
+		26747E282616F8BA2CAEB706 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		292C19B6A3A31F31C2D1B27C /* CloudTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudTranscriber.swift; sourceTree = "<group>"; };
+		332892243A2F8DBE4C1159AA /* Captions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Captions.swift; sourceTree = "<group>"; };
+		3453611E41353F698883FE20 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		372461917D078222FCFBE81E /* TextEditorModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorModal.swift; sourceTree = "<group>"; };
+		39F0031562C11ED7D61F03FC /* CaptionTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionTools.swift; sourceTree = "<group>"; };
+		3B64CBEDE5261EBC7E3FBAEF /* CaptionEdits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionEdits.swift; sourceTree = "<group>"; };
+		4BFDA7E7225F234389D5C862 /* WebEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebEngine.swift; sourceTree = "<group>"; };
+		5D792F63A077C5A6ACAEC2BF /* TranscribeStatusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscribeStatusCard.swift; sourceTree = "<group>"; };
+		6124096964450AE36BC74B72 /* CaptionToolSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionToolSheets.swift; sourceTree = "<group>"; };
+		68BD7EB6B6B35CD6034759CD /* CaptionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionEditorView.swift; sourceTree = "<group>"; };
+		7053FDE64F6A78D0B1BCB000 /* PassStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassStore.swift; sourceTree = "<group>"; };
+		762582A644311D8004A9B2EB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		76B278EA17B05B9EB47DE2F1 /* CaptionCanvasOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionCanvasOverlay.swift; sourceTree = "<group>"; };
+		77A52336957C1A0CF4C88BEE /* PhotosMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosMark.swift; sourceTree = "<group>"; };
+		78190D86832798ABFC8EE321 /* BurnedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BurnedText.swift; sourceTree = "<group>"; };
+		7979B3E2BE846E716EF7360E /* AccessViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessViews.swift; sourceTree = "<group>"; };
+		7A75CA340CBAA844C698501E /* Viral Captions.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Viral Captions.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		85CA71724CFA8C5E148AFA3A /* ProjectStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStore.swift; sourceTree = "<group>"; };
+		865A2C7DEE840C3A1136838D /* Telemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Telemetry.swift; sourceTree = "<group>"; };
+		8C4866DC89D6DAECE05E5416 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8F0F439045B7FC3E9EC19E58 /* TranscribeChoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscribeChoiceSheet.swift; sourceTree = "<group>"; };
+		95BD58E94F98C19FCAEA6BC3 /* StylesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StylesView.swift; sourceTree = "<group>"; };
+		ABC5B7128B1D913E20EE1A2A /* BetterAuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetterAuthStore.swift; sourceTree = "<group>"; };
+		ACB4E717449F0664A8677C5A /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		AD6ECFBC9DDF5A70646B92F4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		AECB1CA7C1DE83A2B55AF566 /* CaptionTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionTimeline.swift; sourceTree = "<group>"; };
+		B3B50192F4B43C57116FC3EC /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
+		C4D60F1750E0C94BB83E3AEA /* Languages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Languages.swift; sourceTree = "<group>"; };
+		D36DBB38496D1DA7C9308C15 /* SocialSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignIn.swift; sourceTree = "<group>"; };
+		D64604F07D07E72DE8D49E04 /* payload */ = {isa = PBXFileReference; lastKnownFileType = folder; name = payload; path = Resources/payload; sourceTree = SOURCE_ROOT; };
+		DD27014196A9DFDF1E651A7C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DEDF364B8DC22617906285C9 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		EA4BFDA9B3C9B9F8BE95635B /* ExportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportViews.swift; sourceTree = "<group>"; };
+		ECC7951E9FC72C3C35536AF0 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = SubclipComposition/wk/build/web; sourceTree = SOURCE_ROOT; };
+		FF1A0D2B6613F41E244C0F0B /* MainTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabs.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		C1E41E6E2FEC73B500871397 /* Viral Captions */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Viral Captions";
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		C1E41E692FEC73B500871397 /* Frameworks */ = {
+		982A24E42461F1A6529E5A08 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA1000000000000000000001 /* BetterAuth in Frameworks */,
-				BA1000000000000000000002 /* BetterAuthEmailOTP in Frameworks */,
-				RC1000000000000000000001 /* RevenueCat in Frameworks */,
-				RC1000000000000000000005 /* RevenueCatUI in Frameworks */,
+				248E21812CCD1474F71EF0C3 /* SubclipComposition in Frameworks */,
+				52D400733C6CF83E34B7FE59 /* BetterAuth in Frameworks */,
+				5BB01E82E3FC5AAE8A659369 /* BetterAuthEmailOTP in Frameworks */,
+				14F16FF0CA5185D532F69C6F /* PostHog in Frameworks */,
+				CF5251521E4D88D174F4A0C1 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		C1E41E632FEC73B500871397 = {
+		00C4F31FC5B3BAF52E920C7A /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				C1E41E6E2FEC73B500871397 /* Viral Captions */,
-				C1E41E6D2FEC73B500871397 /* Products */,
+				1CF579F6BE9CC5357A16EB8F /* SubclipComposition */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		0DC9D4D7F0D06B0036CDC736 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				ABC5B7128B1D913E20EE1A2A /* BetterAuthStore.swift */,
+				D36DBB38496D1DA7C9308C15 /* SocialSignIn.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		0ED24C56678DDE132B7868A8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DEDF364B8DC22617906285C9 /* App.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1401365D57CC0430EE2A8E3C /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				77A52336957C1A0CF4C88BEE /* PhotosMark.swift */,
+				AD6ECFBC9DDF5A70646B92F4 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		43EF69B0D21F52E8C3363194 = {
+			isa = PBXGroup;
+			children = (
+				D64604F07D07E72DE8D49E04 /* payload */,
+				ECC7951E9FC72C3C35536AF0 /* web */,
+				00C4F31FC5B3BAF52E920C7A /* Packages */,
+				D87A8DE17789845923C6CC50 /* Viral Captions */,
+				8BE688B10EC2EC8AB9A70408 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		C1E41E6D2FEC73B500871397 /* Products */ = {
+		87C4DDF4DA7919DC7AC7D801 /* AI */ = {
 			isa = PBXGroup;
 			children = (
-				C1E41E6C2FEC73B500871397 /* Viral Captions.app */,
+				78190D86832798ABFC8EE321 /* BurnedText.swift */,
+				2589438892F7E10B634CAB49 /* CaptionPresets.swift */,
+				332892243A2F8DBE4C1159AA /* Captions.swift */,
+				292C19B6A3A31F31C2D1B27C /* CloudTranscriber.swift */,
+				11F4744597DE0A21956F18DB /* MediaInsight.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		8BE688B10EC2EC8AB9A70408 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7A75CA340CBAA844C698501E /* Viral Captions.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9271389BCFEA03ABE9AB7E64 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				3453611E41353F698883FE20 /* AppSettings.swift */,
+				3B64CBEDE5261EBC7E3FBAEF /* CaptionEdits.swift */,
+				39F0031562C11ED7D61F03FC /* CaptionTools.swift */,
+				0DE8782120A9CB191BD359F3 /* CloudQuote.swift */,
+				0D9C760E76DD2610AEED2604 /* CloudRender.swift */,
+				B3B50192F4B43C57116FC3EC /* EditorModel.swift */,
+				1E23FA80752C02609E790495 /* JSONHelpers.swift */,
+				C4D60F1750E0C94BB83E3AEA /* Languages.swift */,
+				7053FDE64F6A78D0B1BCB000 /* PassStore.swift */,
+				85CA71724CFA8C5E148AFA3A /* ProjectStore.swift */,
+				865A2C7DEE840C3A1136838D /* Telemetry.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		D653A7CBEEAB39B9ABB5DCE9 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				7979B3E2BE846E716EF7360E /* AccessViews.swift */,
+				76B278EA17B05B9EB47DE2F1 /* CaptionCanvasOverlay.swift */,
+				68BD7EB6B6B35CD6034759CD /* CaptionEditorView.swift */,
+				AECB1CA7C1DE83A2B55AF566 /* CaptionTimeline.swift */,
+				6124096964450AE36BC74B72 /* CaptionToolSheets.swift */,
+				EA4BFDA9B3C9B9F8BE95635B /* ExportViews.swift */,
+				8C4866DC89D6DAECE05E5416 /* HomeView.swift */,
+				FF1A0D2B6613F41E244C0F0B /* MainTabs.swift */,
+				ACB4E717449F0664A8677C5A /* Onboarding.swift */,
+				26747E282616F8BA2CAEB706 /* SettingsView.swift */,
+				95BD58E94F98C19FCAEA6BC3 /* StylesView.swift */,
+				372461917D078222FCFBE81E /* TextEditorModal.swift */,
+				8F0F439045B7FC3E9EC19E58 /* TranscribeChoiceSheet.swift */,
+				5D792F63A077C5A6ACAEC2BF /* TranscribeStatusCard.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		D87A8DE17789845923C6CC50 /* Viral Captions */ = {
+			isa = PBXGroup;
+			children = (
+				762582A644311D8004A9B2EB /* Assets.xcassets */,
+				DD27014196A9DFDF1E651A7C /* PrivacyInfo.xcprivacy */,
+				1903745CB3CE490A870B1F1E /* Viral Captions.entitlements */,
+				87C4DDF4DA7919DC7AC7D801 /* AI */,
+				0ED24C56678DDE132B7868A8 /* App */,
+				0DC9D4D7F0D06B0036CDC736 /* Auth */,
+				1401365D57CC0430EE2A8E3C /* Design */,
+				E780E104BBEC2B6898228AF5 /* Engine */,
+				9271389BCFEA03ABE9AB7E64 /* Store */,
+				D653A7CBEEAB39B9ABB5DCE9 /* UI */,
+			);
+			path = "Viral Captions";
+			sourceTree = "<group>";
+		};
+		E780E104BBEC2B6898228AF5 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				2621BFCF2E1F5744C1E04834 /* HTTPServer.swift */,
+				4BFDA7E7225F234389D5C862 /* WebEngine.swift */,
+			);
+			path = Engine;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C1E41E6B2FEC73B500871397 /* Viral Captions */ = {
+		B44DCD7924D73CB72E96D338 /* Viral Captions */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C1E41E792FEC73B600871397 /* Build configuration list for PBXNativeTarget "Viral Captions" */;
+			buildConfigurationList = B0CE294BBCAA2BBFC2CBB21B /* Build configuration list for PBXNativeTarget "Viral Captions" */;
 			buildPhases = (
-				C1E41E682FEC73B500871397 /* Sources */,
-				C1E41E692FEC73B500871397 /* Frameworks */,
-				C1E41E6A2FEC73B500871397 /* Resources */,
+				12A73326E9D25BF9CB1B4D0C /* Sources */,
+				0B89613DCDF0EED169100E63 /* Resources */,
+				982A24E42461F1A6529E5A08 /* Frameworks */,
+				7805426A1599AF19025CA814 /* Sign package resource bundles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				C1E41E6E2FEC73B500871397 /* Viral Captions */,
-			);
 			name = "Viral Captions";
 			packageProductDependencies = (
-				BA1000000000000000000004 /* BetterAuth */,
-				BA1000000000000000000005 /* BetterAuthEmailOTP */,
-				RC1000000000000000000003 /* RevenueCat */,
-				RC1000000000000000000004 /* RevenueCatUI */,
+				38DDCD337B2638BF67AA150B /* SubclipComposition */,
+				DA22EE997A84D85C07001B36 /* BetterAuth */,
+				56458C5F25DFB6900C663DF2 /* BetterAuthEmailOTP */,
+				6B80CBA5002AD135B79D23BA /* PostHog */,
+				A608E312A429926564CCE002 /* RevenueCat */,
 			);
 			productName = "Viral Captions";
-			productReference = C1E41E6C2FEC73B500871397 /* Viral Captions.app */;
+			productReference = 7A75CA340CBAA844C698501E /* Viral Captions.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C1E41E642FEC73B500871397 /* Project object */ = {
+		24EEE7BC85DF78D1A2238904 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2660;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					C1E41E6B2FEC73B500871397 = {
-						CreatedOnToolsVersion = 26.5;
-						SystemCapabilities = {
-							com.apple.InAppPurchase = {
-								enabled = 1;
-							};
-						};
+					B44DCD7924D73CB72E96D338 = {
+						DevelopmentTeam = DT7N3X7L4B;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = C1E41E672FEC73B500871397 /* Build configuration list for PBXProject "Viral Captions" */;
+			buildConfigurationList = EE678CFF7A62846B7F4844F9 /* Build configuration list for PBXProject "Viral Captions" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
-				de,
-				zh_Hans,
-				he,
-				en_AU,
-				ar,
-				el,
-				ja,
-				eu,
-				uk,
-				es_419,
-				en_US,
-				sl,
-				pt_BR,
-				da,
-				sr_Latn,
-				it,
-				bg,
-				sk,
-				kk,
-				pt_PT,
-				sr,
-				ms,
-				sv,
-				cs,
-				ko,
-				zh_Hant,
-				en_CA,
-				no,
-				hu,
-				tr,
-				pl,
-				en_GB,
-				vi,
-				ru,
-				fr_CA,
-				es_ES,
-				fi,
-				id,
-				nl,
-				th,
-				az,
-				ro,
-				fr_FR,
-				hr,
-				hi,
-				ca,
-				nb,
-				"sr-Latn",
-				"zh-Hans",
-				"zh-Hant",
-				es,
-				fr,
+				en,
 			);
-			mainGroup = C1E41E632FEC73B500871397;
+			mainGroup = 43EF69B0D21F52E8C3363194;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				BA1000000000000000000003 /* XCRemoteSwiftPackageReference "better-auth-swift" */,
-				RC1000000000000000000002 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				A4F375858A4CD0BA85C44DBF /* XCRemoteSwiftPackageReference "better-auth-swift" */,
+				A295A7A3FF06046147FFD2E0 /* XCRemoteSwiftPackageReference "posthog-ios" */,
+				C2BBD85E54236B6924A038EC /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				8B324CCBD4D12562EBB2AF7C /* XCLocalSwiftPackageReference "SubclipComposition" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = C1E41E6D2FEC73B500871397 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C1E41E6B2FEC73B500871397 /* Viral Captions */,
+				B44DCD7924D73CB72E96D338 /* Viral Captions */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C1E41E6A2FEC73B500871397 /* Resources */ = {
+		0B89613DCDF0EED169100E63 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EBDA75DCA7E8B6FF73A2C927 /* Assets.xcassets in Resources */,
+				3407820C3D047988E8162BF0 /* PrivacyInfo.xcprivacy in Resources */,
+				3D9E7E54D4D0FABB7E6CFE23 /* payload in Resources */,
+				FD850A5030651A66C833E7A8 /* web in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		7805426A1599AF19025CA814 /* Sign package resource bundles */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Sign package resource bundles";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"${CODE_SIGNING_ALLOWED}\" = \"NO\" ] || [ -z \"${EXPANDED_CODE_SIGN_IDENTITY}\" ]; then exit 0; fi\nfor b in \"${TARGET_BUILD_DIR}/${WRAPPER_NAME}\"/*.bundle; do\n  [ -d \"$b\" ] || continue\n  /usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" --timestamp=none \"$b\"\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
-		C1E41E682FEC73B500871397 /* Sources */ = {
+		12A73326E9D25BF9CB1B4D0C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E1ACD090F8BF533470AC9F67 /* AccessViews.swift in Sources */,
+				80A103A4A004B71B5DC44B25 /* App.swift in Sources */,
+				A8814D4AF55BE472C90CDD69 /* AppSettings.swift in Sources */,
+				8CC57687127FE4FD5BCFBD0C /* BetterAuthStore.swift in Sources */,
+				01FC6D75B621C7E7E31DB433 /* BurnedText.swift in Sources */,
+				F2D81EA414E2578EC1100CA8 /* CaptionCanvasOverlay.swift in Sources */,
+				263D09069DF2253BEFEA3D53 /* CaptionEditorView.swift in Sources */,
+				DB57DAB123D289A8E3970780 /* CaptionEdits.swift in Sources */,
+				F7D36F7A88F85E771C4AC802 /* CaptionPresets.swift in Sources */,
+				46F362B4A63D4B43FDE6D0E1 /* CaptionTimeline.swift in Sources */,
+				B1364E8B9E41AC5A018BEED3 /* CaptionToolSheets.swift in Sources */,
+				940E29E5246389F9451D4852 /* CaptionTools.swift in Sources */,
+				A7D1C575C936B2F80DDE9183 /* Captions.swift in Sources */,
+				708A6FDA15016B6F48FE2E94 /* CloudQuote.swift in Sources */,
+				C2D4BF9E46027C6B57B67C86 /* CloudRender.swift in Sources */,
+				F3754889149EE6196932F497 /* CloudTranscriber.swift in Sources */,
+				04E11BB9FBD8AC9BBA324400 /* EditorModel.swift in Sources */,
+				37CD691594D7674FD0D80E9F /* ExportViews.swift in Sources */,
+				CFA062A670761455B3B81B6D /* HTTPServer.swift in Sources */,
+				E69FB63269C9DC080D3C531B /* HomeView.swift in Sources */,
+				42A27DE15E8A32AEB5354D73 /* JSONHelpers.swift in Sources */,
+				43FF2CD108677FA61E03CCD8 /* Languages.swift in Sources */,
+				12008AD4A714B266DB66590D /* MainTabs.swift in Sources */,
+				4E630800C078FB4C248F88F7 /* MediaInsight.swift in Sources */,
+				0E8BCD655A8CADE8D0020172 /* Onboarding.swift in Sources */,
+				9322A7C71A3FED81C7BC6D98 /* PassStore.swift in Sources */,
+				3733D3E85682A7784058F75C /* PhotosMark.swift in Sources */,
+				D82C6A970C52295B094868B9 /* ProjectStore.swift in Sources */,
+				E3C67DECC01E96E4B33B7E52 /* SettingsView.swift in Sources */,
+				C2B60DFD8CEBFBA18FA9744C /* SocialSignIn.swift in Sources */,
+				0AE8DFECEEEE1CD9FCE7646D /* StylesView.swift in Sources */,
+				088EE3362A8E7B13F7A70340 /* Telemetry.swift in Sources */,
+				273CBC99356A648B6DA111B9 /* TextEditorModal.swift in Sources */,
+				05B7709B1F528CA2367CAB25 /* Theme.swift in Sources */,
+				CB885F32F5EC4CCEE8700095 /* TranscribeChoiceSheet.swift in Sources */,
+				C0271C9D018A8F990F07AE07 /* TranscribeStatusCard.swift in Sources */,
+				7E31F6184D14E89EE79EC55B /* WebEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		C1E41E772FEC73B600871397 /* Debug */ = {
+		05FF64C9B4CD5E3C1E66A0CC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
+				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = DT7N3X7L4B;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = YES;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		C1E41E782FEC73B600871397 /* Release */ = {
+		3204E2F18AD28E49194EC421 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = DT7N3X7L4B;
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = YES;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Viral Captions/Viral Captions.entitlements";
+				CURRENT_PROJECT_VERSION = 9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.subclip.Viral-Captions";
+				PRODUCT_NAME = "Viral Captions";
+				SWIFT_STRICT_CONCURRENCY = minimal;
 			};
 			name = Release;
 		};
-		C1E41E7A2FEC73B600871397 /* Debug */ = {
+		37B707527DD6286A1372A709 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				AUTOMATION_APPLE_EVENTS = NO;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_ENTITLEMENTS = "Viral Captions/Viral Captions.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = DT7N3X7L4B;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
-				ENABLE_USER_SELECTED_FILES = readwrite;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Viral Captions";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save rendered captioned MP4s to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Select videos from your photo library to render captioned MP4s.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Generate local SRT captions from your selected video's audio.";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				ONLY_ACTIVE_ARCH = NO;
+				CURRENT_PROJECT_VERSION = 9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "app.subclip.Viral-Captions";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
-				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
-				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
-				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
-				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
-				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				PRODUCT_NAME = "Viral Captions";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_STRICT_CONCURRENCY = minimal;
 			};
 			name = Debug;
 		};
-		C1E41E7B2FEC73B600871397 /* Release */ = {
+		AB88AC1D92256BC0110D113C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				AUTOMATION_APPLE_EVENTS = NO;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
-				CODE_SIGN_ENTITLEMENTS = "Viral Captions/Viral Captions.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = DT7N3X7L4B;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
-				ENABLE_USER_SELECTED_FILES = readwrite;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Viral Captions";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save rendered captioned MP4s to your photo library.";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Select videos from your photo library to render captioned MP4s.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Generate local SRT captions from your selected video's audio.";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "app.subclip.Viral-Captions";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
-				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
-				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
-				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
-				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C1E41E672FEC73B500871397 /* Build configuration list for PBXProject "Viral Captions" */ = {
+		B0CE294BBCAA2BBFC2CBB21B /* Build configuration list for PBXNativeTarget "Viral Captions" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C1E41E772FEC73B600871397 /* Debug */,
-				C1E41E782FEC73B600871397 /* Release */,
+				37B707527DD6286A1372A709 /* Debug */,
+				3204E2F18AD28E49194EC421 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		C1E41E792FEC73B600871397 /* Build configuration list for PBXNativeTarget "Viral Captions" */ = {
+		EE678CFF7A62846B7F4844F9 /* Build configuration list for PBXProject "Viral Captions" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C1E41E7A2FEC73B600871397 /* Debug */,
-				C1E41E7B2FEC73B600871397 /* Release */,
+				05FF64C9B4CD5E3C1E66A0CC /* Debug */,
+				AB88AC1D92256BC0110D113C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		8B324CCBD4D12562EBB2AF7C /* XCLocalSwiftPackageReference "SubclipComposition" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SubclipComposition;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
-		BA1000000000000000000003 /* XCRemoteSwiftPackageReference "better-auth-swift" */ = {
+		A295A7A3FF06046147FFD2E0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+		A4F375858A4CD0BA85C44DBF /* XCRemoteSwiftPackageReference "better-auth-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/proSamik/better-auth-swift.git";
 			requirement = {
@@ -525,7 +504,7 @@
 				minimumVersion = 2.2.1;
 			};
 		};
-		RC1000000000000000000002 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+		C2BBD85E54236B6924A038EC /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
 			requirement = {
@@ -536,27 +515,31 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		BA1000000000000000000004 /* BetterAuth */ = {
+		38DDCD337B2638BF67AA150B /* SubclipComposition */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BA1000000000000000000003 /* XCRemoteSwiftPackageReference "better-auth-swift" */;
-			productName = BetterAuth;
+			productName = SubclipComposition;
 		};
-		BA1000000000000000000005 /* BetterAuthEmailOTP */ = {
+		56458C5F25DFB6900C663DF2 /* BetterAuthEmailOTP */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = BA1000000000000000000003 /* XCRemoteSwiftPackageReference "better-auth-swift" */;
+			package = A4F375858A4CD0BA85C44DBF /* XCRemoteSwiftPackageReference "better-auth-swift" */;
 			productName = BetterAuthEmailOTP;
 		};
-		RC1000000000000000000003 /* RevenueCat */ = {
+		6B80CBA5002AD135B79D23BA /* PostHog */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = RC1000000000000000000002 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			package = A295A7A3FF06046147FFD2E0 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
+		};
+		A608E312A429926564CCE002 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C2BBD85E54236B6924A038EC /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
 			productName = RevenueCat;
 		};
-		RC1000000000000000000004 /* RevenueCatUI */ = {
+		DA22EE997A84D85C07001B36 /* BetterAuth */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = RC1000000000000000000002 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCatUI;
+			package = A4F375858A4CD0BA85C44DBF /* XCRemoteSwiftPackageReference "better-auth-swift" */;
+			productName = BetterAuth;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = C1E41E642FEC73B500871397 /* Project object */;
+	rootObject = 24EEE7BC85DF78D1A2238904 /* Project object */;
 }
