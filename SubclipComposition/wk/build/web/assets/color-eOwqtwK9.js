@@ -1,0 +1,1 @@
+import{c as s,i as a,p as i,f as c,a as m}from"./index-BaFpIp0v.js";const f=m("rgb");function o(r){const t=r.trim();return t.startsWith("var(")||!i(t)?"#000":t}function p(r,t,n){const e=s(a([o(r),o(t)],"oklch")(n),"oklch","rgb");return u(f(e))}function u(r){return c(r)}export{p as m};
