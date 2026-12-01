@@ -24,7 +24,7 @@ enum Captions {
 
     /// Builds captions for the spoken words in the project (or one clip) and writes them as one undo step.
     /// `script` is the exact text that was spoken (for TTS or a known script): its words replace misheard ones and keep the speech timing.
-    static func add(_ m: EditorModel, clip: String?, script: String?, maxWords: Int?, style name: String?, positionY: Double?,
+    static func add(_ m: EditorModel, clip: String?, script: String?, maxWords: Int?, style name: String?, positionY: Double?, positionX: Double? = nil,
                     fontSize: Double?, textColor: String?, highlightColor: String?, emphasis: Bool = true, language: String = "auto", cloud: CloudTranscriber? = nil, source: String) async throws -> [String: Any] {
         let tx = try await MediaInsight.transcript(m, only: clip, language: language, cloud: cloud)
         var words = (tx["words"]?.arrayValue ?? []).compactMap { w -> Word? in
@@ -35,17 +35,17 @@ enum Captions {
         guard !words.isEmpty else { return ["ok": false, "message": "No speech found in the clips with sound."] }
         if let script, !script.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { words = align(script: script, to: words) }
         let preset = CaptionPresets.find(presetID(name) ?? activePresetID(m) ?? "bold-clean") ?? CaptionPresets.fallback
-        return try await write(m, words: words, preset: preset, maxWords: maxWords, positionY: positionY, fontSize: fontSize,
+        return try await write(m, words: words, preset: preset, maxWords: maxWords, positionY: positionY, positionX: positionX, fontSize: fontSize,
                                textColor: textColor, highlightColor: highlightColor, emphasis: emphasis, keepPriorities: false, language: language, source: source)
     }
 
     /// Re-styles the captions already in the project with another preset (no new transcript).
-    static func restyle(_ m: EditorModel, preset id: String, positionY: Double?, maxWords: Int? = nil, textColor: String? = nil, highlightColor: String? = nil,
+    static func restyle(_ m: EditorModel, preset id: String, positionY: Double?, positionX: Double? = nil, maxWords: Int? = nil, textColor: String? = nil, highlightColor: String? = nil,
                         emphasis: Bool = true, source: String) async throws -> [String: Any] {
         let words = existingWords(m)
         guard !words.isEmpty else { return ["ok": false, "message": "There are no captions yet. Add captions first."] }
         let preset = CaptionPresets.find(presetID(id) ?? id) ?? CaptionPresets.fallback
-        return try await write(m, words: words, preset: preset, maxWords: maxWords, positionY: positionY, fontSize: nil, textColor: textColor,
+        return try await write(m, words: words, preset: preset, maxWords: maxWords, positionY: positionY, positionX: positionX, fontSize: nil, textColor: textColor,
                                highlightColor: highlightColor, emphasis: emphasis, keepPriorities: true, source: source)
     }
 
@@ -68,7 +68,7 @@ enum Captions {
         }
     }
 
-    private static func write(_ m: EditorModel, words input: [Word], preset: CaptionPreset, maxWords: Int?, positionY: Double?, fontSize: Double?,
+    private static func write(_ m: EditorModel, words input: [Word], preset: CaptionPreset, maxWords: Int?, positionY: Double?, positionX: Double? = nil, fontSize: Double?,
                               textColor: String?, highlightColor: String?, emphasis: Bool, keepPriorities: Bool, language: String = "auto", source: String) async throws -> [String: Any] {
         var words = input
         let perPage = max(1, min(8, maxWords ?? preset.maxWords))
@@ -105,7 +105,8 @@ enum Captions {
                 burned = "The video already has text burned in around \(Int(clear.textY.rounded()))% down (maybe its own captions). New captions sit at \(Int(clear.y.rounded()))% to stay clear of it."
             }
         }
-        if let y { st["position"] = ["x": 50, "y": max(10, min(90, y))] }
+        // A caption the user dragged sideways stays where they put it.
+        if let y { st["position"] = ["x": max(5, min(95, positionX ?? 50)), "y": max(10, min(90, y))] }
         if let fontSize { st["fontSize"] = fontSize }
         if let textColor { st["textColor"] = textColor }
         if let highlightColor { st["highlighterColor"] = highlightColor }
