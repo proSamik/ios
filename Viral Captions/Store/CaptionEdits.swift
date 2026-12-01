@@ -143,33 +143,44 @@ extension EditorModel {
 
     // MARK: moving and resizing all captions from the canvas
 
-    struct CaptionLayout { let style: JSON; let words: [JSON]; let x: Double; let y: Double }
+    /// Where the captions sit and how big they are when a gesture starts (a gesture is applied to this, never compounded).
+    struct CaptionLayout { let subtitleData: JSON; let style: JSON; let x: Double; let y: Double; let size: Double }
 
     func captionLayout() -> CaptionLayout? {
         guard let sd = state["subtitleData"], !captionWords.isEmpty else { return nil }
         let st = sd["dynamicCaptionStyleState"]?["advancedStyle"] ?? sd["advancedStyle"] ?? sd["style"] ?? obj()
-        return CaptionLayout(style: st, words: captionWords, x: st["position"]?["x"]?.number ?? 50, y: st["position"]?["y"]?.number ?? 65)
+        return CaptionLayout(subtitleData: sd, style: st, x: st["position"]?["x"]?.number ?? 50, y: st["position"]?["y"]?.number ?? 65,
+                             size: max(1, st["fontSize"]?.number ?? 64))
     }
 
-    /// Writes the captions' centre (percent) and size (scale of the starting size) from a gesture.
-    func setCaptionLayout(_ base: CaptionLayout, x: Double, y: Double, scale: Double, source: String) throws {
-        var st = base.style
-        st["position"] = obj(("x", num((x * 10).rounded() / 10)), ("y", num((y * 10).rounded() / 10)))
-        let s = min(6, max(0.2, scale))
-        if abs(s - 1) > 0.001, let f = st["fontSize"]?.number { st["fontSize"] = num((f * s).rounded()) }
-        let sdp = "/editorState/subtitleData/"
-        var ops = [PatchOp(op: .add, path: sdp + "style", value: st), PatchOp(op: .add, path: sdp + "advancedStyle", value: st)]
-        if state["subtitleData"]?["dynamicCaptionStyleState"] != nil {
-            ops.append(PatchOp(op: .add, path: sdp + "dynamicCaptionStyleState/style", value: st))
-            ops.append(PatchOp(op: .add, path: sdp + "dynamicCaptionStyleState/advancedStyle", value: st))
+    static let captionPositionRange: ClosedRange<Double> = 5...95
+
+    /// Moves every caption so its anchor (the renderer centres each line on `position`) sits at `x`/`y` percent of the
+    /// canvas, and sizes it by `scale` of the size it had at `base`: the page styles, the key-word styles and every word
+    /// override scale by the same factor, so key words stay as much bigger as before. `scale` is clamped so the plain
+    /// words stay inside `captionSizeRange` (the size rail's range).
+    func setCaptionLayout(_ base: CaptionLayout, x: Double, y: Double, scale: Double, summary: String = "Moved captions", source: String) throws {
+        let r = Self.captionPositionRange
+        let px = (min(r.upperBound, max(r.lowerBound, x)) * 10).rounded() / 10, py = (min(r.upperBound, max(r.lowerBound, y)) * 10).rounded() / 10
+        let k = Self.clampCaptionScale(scale, from: base.size)
+        let sized = abs(k - 1) > 0.0005
+        func scaled(_ o: JSON) -> JSON {
+            guard sized, let f = o["fontSize"]?.number else { return o }
+            var o = o; o["fontSize"] = num(max(1, (f * k).rounded())); return o
         }
-        if abs(s - 1) > 0.001 {
-            let words: [JSON] = base.words.map { w in
-                guard let f = w["wordStyleOverride"]?["fontSize"]?.number else { return w }
-                var w = w; var o = w["wordStyleOverride"]!; o["fontSize"] = num((f * s).rounded()); w["wordStyleOverride"] = o; return w
-            }
-            ops.append(PatchOp(op: .add, path: sdp + "captions", value: .array(words)))
-        }
-        try apply(ops, summary: "Moved captions", source: source)
+        try restyleCaptions(from: base.subtitleData, summary: summary, source: source, touchWords: sized,
+                            page: { s in
+                                var s = s
+                                s["position"] = obj(("x", num(px)), ("y", num(py)))
+                                if sized { s["fontSize"] = num(max(1, ((s["fontSize"]?.number ?? base.size) * k).rounded())) }
+                                return s
+                            },
+                            priority: { scaled($1) }, word: { o, _ in scaled(o) })
+    }
+
+    /// A scale that keeps a caption of `size` inside `captionSizeRange`.
+    static func clampCaptionScale(_ scale: Double, from size: Double) -> Double {
+        let r = captionSizeRange, s = max(1, size)
+        return min(r.upperBound / s, max(r.lowerBound / s, scale.isFinite ? scale : 1))
     }
 }
