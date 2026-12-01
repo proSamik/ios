@@ -17,8 +17,12 @@ struct CaptionEditorView: View {
     @State private var confirmDelete = false
     @State private var muted = false
     @State private var note: String?
+    /// Top of the open tool sheet and of the controls under the preview (screen points): the preview shrinks to stay
+    /// fully visible above a sheet, so the captions can be watched (and dragged) while a tool is open.
+    @State private var sheetTop: CGFloat?
+    @State private var controlsTop: CGFloat = 0
 
-    enum CaptionTool: String, Identifiable { case style, words, position, colors, language; var id: String { rawValue } }
+    enum CaptionTool: String, Identifiable { case style, font, words, position, colors, language; var id: String { rawValue } }
 
     private var isExporting: Bool { if case .running = model.exportState { return true }; return false }
     private var cloudBusy: Bool { app.cloudProjectID == model.dir.lastPathComponent && app.cloud.phase.busy }
@@ -26,8 +30,9 @@ struct CaptionEditorView: View {
     var body: some View {
         VStack(spacing: 0) {
             topBar
-            preview.frame(maxHeight: .infinity)
+            preview.padding(.bottom, previewInset).frame(maxHeight: .infinity)
             transport
+                .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .global).minY }) { controlsTop = $0 }
             CaptionTimeline(model: model, engine: engine)
                 .frame(height: CaptionTimeline.preferredHeight)
                 .overlay(alignment: .top) {
@@ -69,9 +74,10 @@ struct CaptionEditorView: View {
             Group {
                 switch t {
                 case .style: StyleToolSheet(model: model, note: { show($0) })
-                case .words: WordsToolSheet(model: model).presentationDetents([.height(250)])
-                case .position: PositionToolSheet(model: model).presentationDetents([.height(290)])
-                case .colors: ColorsToolSheet(model: model).presentationDetents([.height(330)])
+                case .font: FontToolSheet(model: model, note: { show($0) })
+                case .words: WordsToolSheet(model: model)
+                case .position: PositionToolSheet(model: model)
+                case .colors: ColorsToolSheet(model: model)
                 case .language: LanguageToolSheet(model: model) { lang in
                     tool = nil
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { Task { await app.transcribe(model, language: lang, keepStyle: true) } }
@@ -80,6 +86,10 @@ struct CaptionEditorView: View {
             }
             .environmentObject(app).environmentObject(settings)
             .preferredColorScheme(settings.appearance.scheme)
+            .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .global).minY }) { y in
+                withAnimation(.snappy(duration: 0.25)) { sheetTop = y }
+            }
+            .onDisappear { withAnimation(.snappy(duration: 0.25)) { sheetTop = nil } }
         }
         .fullScreenCover(isPresented: $showExport) {
             ExportFlowView(model: model) { cloud in
@@ -112,12 +122,21 @@ struct CaptionEditorView: View {
         }
         #if DEBUG
         .task {
-            // Screenshot hooks: `-debugEditor style|words|position|colors|language|export|select`.
+            // Screenshot hooks: `-debugEditor style|font|words|position|colors|language|export|select`.
             // `-debugSeek 30` moves the playhead first (seconds).
             let seekTo = UserDefaults.standard.double(forKey: "debugSeek")
             if seekTo > 0 {
                 try? await Task.sleep(for: .seconds(2))
+                for _ in 0..<40 where !engine.ready { try? await Task.sleep(for: .milliseconds(250)) }
                 let f = min(model.totalFrames - 1, Int(seekTo * model.fps)); model.playheadFrame = f; engine.scrub(to: f)
+            }
+            // `-debugCaptionSize 150`, `-debugCaptionFont Bangers`, `-debugCaptionLook YES` (box, outline, spoken-word box): style hooks.
+            let d = UserDefaults.standard
+            if d.double(forKey: "debugCaptionSize") > 0, let b = model.captionSizeBase() { try? model.setCaptionFontSize(d.double(forKey: "debugCaptionSize"), from: b, source: "you") }
+            if let f = d.string(forKey: "debugCaptionFont") { try? model.setCaptionFont(f, source: "you") }
+            if d.bool(forKey: "debugCaptionLook") {
+                try? model.setCaptionBox("#000000", source: "you"); try? model.setCaptionOutline("#FF4D6D", source: "you")
+                try? model.setCaptionSpokenHighlight(mode: "highlight", color: "#2E7DFF", source: "you")
             }
             guard let v = UserDefaults.standard.string(forKey: "debugEditor") else { return }
             try? await Task.sleep(for: .seconds(2.5))
@@ -139,6 +158,13 @@ struct CaptionEditorView: View {
     }
 
     private func show(_ s: String) { withAnimation { note = s } }
+
+    /// Space kept under the preview while a tool sheet covers the controls (a pulled-up sheet covers the video anyway).
+    private var previewInset: CGFloat {
+        guard tool != nil, let top = sheetTop, controlsTop > 0 else { return 0 }
+        let inset = controlsTop - top + 6
+        return inset > 0 && inset < controlsTop * 0.6 ? inset : 0
+    }
 
     // MARK: top bar
 
@@ -204,6 +230,14 @@ struct CaptionEditorView: View {
         }
         .frame(maxWidth: .infinity)
         .clipped()
+        .overlay(alignment: .leading) {
+            // Caption size: a rail at the left edge while a caption is selected (like the AI Editor's text size rail).
+            if selectedCaption != nil, engine.ready, !model.playing, !isExporting, app.transcribing == nil {
+                CaptionSizeRail(model: model, engine: engine).padding(.vertical, 28).padding(.leading, 8)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: selectedCaption != nil)
         .overlay(alignment: .bottomTrailing) {
             Button { muted.toggle(); engine.setMuted(muted) } label: {
                 Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white)
@@ -260,33 +294,47 @@ struct CaptionEditorView: View {
     // MARK: tools
 
     private var toolRow: some View {
-        HStack(spacing: 0) {
-            toolButton("Edit text", "character.cursor.ibeam") { editTextTool() }
-            if let i = selectedCaption {
-                let hidden = model.isCaptionHidden(i)
-                toolButton(hidden ? "Show" : "Hide", hidden ? "eye" : "eye.slash") { toggleHidden(i) }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                toolButton("Edit text", "character.cursor.ibeam") { editTextTool() }
+                if let i = selectedCaption {
+                    let hidden = model.isCaptionHidden(i)
+                    toolButton(hidden ? "Show" : "Hide", hidden ? "eye" : "eye.slash") { toggleHidden(i) }
+                        .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                }
+                toolButton("Style", "paintpalette", .style) { tool = .style }
+                toolButton("Font", "textformat", .font) { tool = .font }
+                toolButton("Words", "text.word.spacing", .words) { tool = .words }
+                toolButton("Position", "arrow.up.and.down.text.horizontal", .position) { tool = .position }
+                toolButton("Colors", "drop.halffull", .colors) { tool = .colors }
+                toolButton("Language", "globe", .language) { tool = .language }
             }
-            toolButton("Style", "paintpalette") { tool = .style }
-            toolButton("Words", "text.word.spacing") { tool = .words }
-            toolButton("Position", "arrow.up.and.down.text.horizontal") { tool = .position }
-            toolButton("Colors", "drop.halffull") { tool = .colors }
-            toolButton("Language", "globe") { tool = .language }
+            .padding(.horizontal, 8)
+            .animation(.snappy(duration: 0.2), value: selectedCaption != nil)
         }
-        .padding(.horizontal, 6).padding(.top, 8).padding(.bottom, 2)
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .padding(.top, 6).padding(.bottom, 2)
         .background(T.surface.ignoresSafeArea(edges: .bottom).overlay(alignment: .top) { Rectangle().fill(T.stroke).frame(height: 1) })
         .disabled(app.transcribing != nil)
     }
 
-    private func toolButton(_ title: String, _ icon: String, action: @escaping () -> Void) -> some View {
-        Button { engine.pause(); action() } label: {
+    /// One tool: a fixed-width cell (icon over a label that never shrinks or clips), like the AI Editor's tool row. The width
+    /// leaves part of the next tool showing at the edge, so the row reads as scrollable.
+    private func toolButton(_ title: String, _ icon: String, _ sheet: CaptionTool? = nil, action: @escaping () -> Void) -> some View {
+        let open = sheet != nil && tool == sheet
+        let enabled = model.hasCaptions || title == "Language"
+        return Button { engine.pause(); action() } label: {
             VStack(spacing: 5) {
-                Image(systemName: icon).font(.system(size: 18, weight: .medium)).frame(height: 24)
-                Text(title).font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                Image(systemName: icon).font(.system(size: 19, weight: .medium)).frame(height: 24)
+                Text(title).font(.system(size: 11, weight: .semibold)).lineLimit(1).fixedSize()
             }
-            .foregroundStyle(model.hasCaptions || title == "Language" ? T.text : T.text3)
-            .frame(maxWidth: .infinity).frame(height: 54).contentShape(Rectangle())
+            .foregroundStyle(open ? T.accent : enabled ? T.text : T.text3)
+            .frame(width: 56, height: 56)
+            .background(open ? T.accentSoft : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 
     /// The caption segment selected on the canvas or the timeline.
